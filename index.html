@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TZale7=RAM · Press Kit</title>
+<meta name="description" content="TZale7=RAM: Chicago hip hop made by Tom Zale with an AI called cache. Listen, save, watch, book.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="TZale7=RAM">
+<meta property="og:description" content="Human × AI hip hop out of Chicago. New: YeGPT.">
+<meta property="og:image" content="https://ram.anydoma.in/media/press-yegpt.jpg">
+<meta property="og:type" content="music.musician">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://open.spotify.com">
+<style>
+@font-face{font-family:Cache;src:url(Cache-Regular_v2.woff2) format("woff2");font-display:swap}
+:root{--g:#00FF41;--g2:#00AA28;--g3:#003B00;--bg:#000;--card:rgba(0,12,3,.78);--safeB:env(safe-area-inset-bottom)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Cache,ui-monospace,Menlo,monospace;background:var(--bg);color:var(--g);overflow-x:hidden;padding-bottom:calc(84px + var(--safeB))}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#rain{position:fixed;inset:0;width:100%;height:100%;opacity:.42;z-index:0}
+#fade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 95% 70% at 50% 35%,rgba(0,0,0,.9),rgba(0,0,0,.55) 50%,rgba(0,0,0,.15) 85%)}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:0 18px}
+section{padding:34px 0 8px}
+h2{font-size:.95rem;font-weight:400;letter-spacing:.22em;color:var(--g2);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--g2),transparent)}
+.glow{text-shadow:0 0 16px rgba(0,255,65,.6),0 0 50px rgba(0,255,65,.25)}
+
+/* hero */
+.hero{min-height:88svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:calc(30px + env(safe-area-inset-top))}
+.avatar{width:132px;height:132px;border-radius:50%;border:1px solid var(--g2);box-shadow:0 0 30px rgba(0,255,65,.35);object-fit:cover;margin-bottom:22px;filter:saturate(1.05)}
+h1{font-size:clamp(2.4rem,13vw,4.2rem);font-weight:400;line-height:1;white-space:nowrap;text-shadow:0 0 18px rgba(0,255,65,.65),0 0 60px rgba(0,255,65,.3),8px 8px 0 var(--g3)}
+.type{margin-top:16px;min-height:1.4em;font-size:1.02rem;color:var(--g2);letter-spacing:.04em}
+.type::after{content:"█";animation:blink 1s steps(1) infinite;margin-left:2px;color:var(--g)}
+@keyframes blink{50%{opacity:0}}
+.cta{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 16px;border:1px solid var(--g2);background:var(--card);text-decoration:none;font-size:1.08rem;-webkit-tap-highlight-color:transparent;transition:.15s}
+.btn:hover,.btn:active{border-color:var(--g);box-shadow:0 0 22px rgba(0,255,65,.3);background:rgba(0,170,40,.16)}
+.btn.primary{grid-column:1/-1;background:var(--g);color:#000;border-color:var(--g);font-size:1.2rem;box-shadow:0 0 28px rgba(0,255,65,.45)}
+.btn.primary:hover{background:#5dff86}
+.btn svg{width:22px;height:22px;flex:none}
+.scroll{margin-top:34px;font-size:.8rem;color:var(--g2);letter-spacing:.2em;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* player */
+.covers{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -18px;padding-left:18px;scrollbar-width:none}
+.covers::-webkit-scrollbar{display:none}
+.cover{flex:none;width:112px;scroll-snap-align:start;text-align:left}
+.cover img{width:112px;height:112px;object-fit:cover;border:1px solid var(--g3);display:block;transition:.15s}
+.cover span{display:block;margin-top:7px;font-size:.78rem;color:var(--g2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover[aria-pressed=true] img{border-color:var(--g);box-shadow:0 0 20px rgba(0,255,65,.45)}
+.cover[aria-pressed=true] span{color:var(--g)}
+.player{border:1px solid var(--g2);background:#000;min-height:352px;position:relative}
+.player iframe{display:block;width:100%;height:352px;border:0}
+.hint{font-size:.8rem;color:var(--g2);margin-top:10px;line-height:1.5}
+.hint b{color:var(--g);font-weight:400}
+
+/* reel */
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 12px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.clip{flex:none;width:62%;max-width:250px;aspect-ratio:9/16;position:relative;scroll-snap-align:center;border:1px solid var(--g3);overflow:hidden;background:#000}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip .snd{position:absolute;right:8px;bottom:8px;padding:7px 10px;font-size:.75rem;background:rgba(0,0,0,.7);border:1px solid var(--g2)}
+.clip.on{border-color:var(--g);box-shadow:0 0 20px rgba(0,255,65,.35)}
+.yt{position:relative;aspect-ratio:16/9;border:1px solid var(--g2);background:#000 center/cover;cursor:pointer;margin-bottom:16px}
+.yt::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 20px;background:var(--g);color:#000;font-size:1rem;box-shadow:0 0 24px rgba(0,255,65,.5)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* bio */
+.card{border:1px solid var(--g3);background:var(--card);padding:18px;line-height:1.6;font-size:.98rem;color:#9dffb6}
+.card p+p{margin-top:12px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fact{border:1px solid var(--g3);background:var(--card);padding:12px}
+.fact small{display:block;font-size:.7rem;letter-spacing:.18em;color:var(--g2)}
+.fact div{margin-top:4px;font-size:1rem}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.row .btn{flex:1;min-width:140px;min-height:50px;font-size:.95rem}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.socials .btn{flex-direction:column;gap:4px;min-height:74px;font-size:.85rem}
+.socials .btn small{font-size:.7rem;color:var(--g2)}
+footer{text-align:center;padding:40px 0 20px;font-size:.78rem;color:var(--g2);letter-spacing:.06em;line-height:1.8}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:10px 12px calc(10px + var(--safeB));background:rgba(0,0,0,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--g3);transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar a,.bar button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;border:1px solid var(--g2);font-size:.92rem;text-decoration:none}
+.bar .go{background:var(--g);color:#000;border-color:var(--g)}
+.bar svg{width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--safeB));transform:translate(-50%,20px);opacity:0;z-index:6;padding:10px 16px;background:var(--g);color:#000;font-size:.9rem;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:760px){body{padding-bottom:30px}.bar{display:none}.clip{width:200px}}
+@media (prefers-reduced-motion:reduce){#rain{display:none}.scroll,.type::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas><div id="fade"></div>
+
+<main>
+  <!-- HERO -->
+  <header class="hero">
+    <img class="avatar" src="https://image-cdn-ak.spotifycdn.com/image/ab6761610000517447da4ed733fa272a5ff3fa0f" alt="TZale7=RAM" width="132" height="132">
+    <h1>TZale7=RAM</h1>
+    <p class="type" id="type" aria-live="polite"></p>
+    <div class="cta">
+      <a class="btn primary" id="spPrimary" href="https://open.spotify.com/artist/2h8xwaDeaxbGR66w5Uv0ZO" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm5.04 15.87a.69.69 0 0 1-.94.23c-2.58-1.58-5.83-1.93-9.65-1.06a.69.69 0 1 1-.3-1.34c4.18-.95 7.77-.54 10.66 1.23.32.2.43.62.23.94Zm1.35-3a.86.86 0 0 1-1.18.28c-2.95-1.81-7.45-2.34-10.94-1.28a.86.86 0 0 1-.5-1.65c3.99-1.21 8.95-.62 12.34 1.46.4.25.53.78.28 1.19Zm.11-3.13C14.97 8.65 9.14 8.46 5.76 9.48a1.03 1.03 0 1 1-.6-1.97c3.88-1.18 10.33-.95 14.4 1.46a1.03 1.03 0 0 1-1.06 1.77Z"/></svg>
+        FOLLOW ON SPOTIFY
+      </a>
+      <a class="btn" href="https://music.apple.com/us/artist/tzale7-ram/1491539725" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 2.2v13.3a3.3 3.3 0 1 1-2-3.03V6.7l-9 2v8.8a3.3 3.3 0 1 1-2-3.03V5.1l13-2.9Z"/></svg>
+        APPLE MUSIC
+      </a>
+      <a class="btn" href="#watch">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        WATCH YeGPT
+      </a>
+    </div>
+    <a class="scroll" href="#listen">▼ LISTEN</a>
+  </header>
+
+  <!-- LISTEN -->
+  <section id="listen">
+    <h2>LISTEN + SAVE</h2>
+    <div class="covers" id="covers" role="tablist" aria-label="Releases"></div>
+    <div class="player"><iframe id="sp" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+    <p class="hint">Tap a cover to switch releases. Hit <b>Follow</b> or <b>Save</b> in the player to <b>add it to your library</b>, or ▶ to play.</p>
+  </section>
+
+  <!-- WATCH -->
+  <section id="watch">
+    <h2>WATCH</h2>
+    <div class="yt" id="yt" data-id="JQYc6WXj3J8" role="button" tabindex="0" aria-label="Play the YeGPT music video" style="background-image:url(https://i.ytimg.com/vi/JQYc6WXj3J8/hqdefault.jpg)">
+      <span class="play">▶ YeGPT · OFFICIAL VIDEO</span>
+    </div>
+    <div class="reel" id="reel"></div>
+    <p class="hint">Swipe the clips. Tap one for <b>sound</b>.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>WHO IS TZale7=RAM</h2>
+    <div class="card" id="bio">
+      <p>TZale7=RAM is Tom Zale, a Chicago rapper, producer and CS grad who has been building things on the internet since 2009, working in the studio with an AI collaborator called <b>cache</b>.</p>
+      <p>The sound is new age hip hop: self-produced beats, improvised vocals and generative tools, about digital identity, connection and the internet as lived experience. Think computer science meets Daft Punk energy, with a sense of humor.</p>
+      <p>Latest release: <b>YeGPT</b>, off the album <b>Caviar Hot Dog</b>, with an official video of a posse of original cartoon characters led by a hot dog in a puffer jacket.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><small>FROM</small><div>Chicago, IL</div></div>
+      <div class="fact"><small>LABEL</small><div>AnyDoma.in, LLC</div></div>
+      <div class="fact"><small>GENRE</small><div>New age hip hop</div></div>
+      <div class="fact"><small>LATEST</small><div>YeGPT</div></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="copyBio">⧉ COPY BIO</button>
+      <a class="btn" href="media/press-yegpt.jpg" download="TZale7-RAM_YeGPT_press.jpg">↓ PRESS IMAGE</a>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section id="connect">
+    <h2>FOLLOW</h2>
+    <div class="socials">
+      <a class="btn" href="https://open.spotify.com/artist/2h8xwaDeaxbGR66w5Uv0ZO" target="_blank" rel="noopener">Spotify<small>artist</small></a>
+      <a class="btn" href="https://music.apple.com/us/artist/tzale7-ram/1491539725" target="_blank" rel="noopener">Apple<small>music</small></a>
+      <a class="btn" href="https://www.youtube.com/channel/UCXbkkP6Lej-2ElioqVIW_7g" target="_blank" rel="noopener">YouTube<small>videos</small></a>
+      <a class="btn" href="https://www.tiktok.com/@tzale7" target="_blank" rel="noopener">TikTok<small>@tzale7</small></a>
+      <a class="btn" href="https://instagram.com/tzale7" target="_blank" rel="noopener">Instagram<small>@tzale7</small></a>
+      <a class="btn" href="https://x.com/tzale7" target="_blank" rel="noopener">X<small>@tzale7</small></a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>BOOKING · PRESS · FEATURES</h2>
+    <div class="row" style="margin-top:0">
+      <a class="btn" href="mailto:tzale7@anydoma.in?subject=TZale7%3DRAM%20inquiry">✉ EMAIL</a>
+      <a class="btn" href="https://instagram.com/tzale7" target="_blank" rel="noopener">DM @tzale7</a>
+      <button class="btn" id="share">↗ SHARE</button>
+    </div>
+  </section>
+
+  <footer>
+    © AnyDoma.in, LLC · Chicago<br>
+    <a href="https://www.tzale7.com">tzale7.com</a> · <a href="https://anydoma.in">anydoma.in</a> · <a href="https://andthoughts.com/tzale7">&amp;thoughts</a>
+  </footer>
+</main>
+
+<nav class="bar" id="bar" aria-label="Quick actions">
+  <a class="go" href="https://open.spotify.com/artist/2h8xwaDeaxbGR66w5Uv0ZO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>SPOTIFY</a>
+  <a href="https://music.apple.com/us/artist/tzale7-ram/1491539725" target="_blank" rel="noopener">APPLE</a>
+  <button id="share2">SHARE</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const ARTIST="2h8xwaDeaxbGR66w5Uv0ZO";
+const RELEASES=[
+  ["artist",ARTIST,"Top tracks","https://image-cdn-ak.spotifycdn.com/image/ab6761610000517447da4ed733fa272a5ff3fa0f"],
+  ["album","2GEGSRN6Bp93UMcEbU9hf5","Caviar Hot Dog","https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020bc66f87e94f463ae200de98"],
+  ["album","1do08p5RMJXgSUASUqvhXJ","Busy","https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b83642bae34cb824a5d0d28e"],
+  ["album","2FuxjqX0tAsm25UnMzEC5A","Shareholder Value","https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020723922b6e11a1f98bb5c188"],
+  ["album","2YhYnyG8B3CXjIsnwdD7y2","Bam Bam Adebayo","https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d3a593894069240a3e76d944"],
+  ["album","6Oedg0tYsPYqbFL0w8k7Gx","Birds & the Bees","https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0233ef717dffc31e8c84efc2ab"],
+  ["album","71WQorxoag5NOkixYESsAf","#Captcha","https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b8a79949f00db3733cbbafd8"],
+  ["album","725EbXq1UIvejqWmOxpGmg","&Loop","https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021ca4eaa1179e5a51c489d264"]
+];
+const CLIPS=["P1_radio","P2_cloud","P3_lantern","P4_clock","P5_rooftop"];
+
+// player + cover picker
+const sp=document.getElementById("sp"),covers=document.getElementById("covers");
+function load(type,id){sp.src=`https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`;}
+RELEASES.forEach(([type,id,name,img],i)=>{
+  const b=document.createElement("button");b.className="cover";b.setAttribute("role","tab");b.setAttribute("aria-pressed",i===0);
+  b.innerHTML=`<img src="${img}" alt="" loading="lazy" width="112" height="112"><span>${name}</span>`;
+  b.onclick=()=>{covers.querySelectorAll(".cover").forEach(c=>c.setAttribute("aria-pressed",c===b));load(type,id);};
+  covers.appendChild(b);
+});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){load("artist",ARTIST);o.disconnect();}},{rootMargin:"300px"}).observe(sp);
+
+// clip reel: muted loops, tap = sound on (one at a time)
+const reel=document.getElementById("reel");
+CLIPS.forEach(n=>{
+  const d=document.createElement("div");d.className="clip";
+  d.innerHTML=`<video src="media/${n}.mp4" poster="media/${n}.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇 TAP</span>`;
+  const v=d.querySelector("video");
+  d.onclick=()=>{const on=!d.classList.contains("on");
+    reel.querySelectorAll(".clip").forEach(c=>{c.classList.remove("on");c.querySelector("video").muted=true;c.querySelector(".snd").textContent="🔇 TAP";});
+    if(on){d.classList.add("on");v.muted=false;v.currentTime=0;v.play();d.querySelector(".snd").textContent="🔊 ON";}};
+  reel.appendChild(d);
+});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(e.isIntersecting){v.preload="auto";v.play().catch(()=>{});}else v.pause();}),{threshold:.5});
+reel.querySelectorAll(".clip").forEach(c=>vio.observe(c));
+
+// lite YouTube
+const yt=document.getElementById("yt");
+const openYT=()=>{yt.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt.dataset.id}?autoplay=1&playsinline=1" title="YeGPT" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;yt.onclick=null;};
+yt.onclick=openYT;yt.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openYT();}};
+
+// typing line
+const lines=["human × AI hip hop · Chicago","made with an AI called cache","new: YeGPT · out now","say it with me now, say it loud"];
+const tEl=document.getElementById("type");let li=0,ci=0,del=false;
+(function tick(){const s=lines[li];tEl.textContent=s.slice(0,ci);
+  if(!del&&ci<s.length)ci++;else if(!del){del=true;return setTimeout(tick,1800);}else if(ci>0)ci--;else{del=false;li=(li+1)%lines.length;}
+  setTimeout(tick,del?28:55);})();
+
+// toast / share / copy
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800);};
+async function share(){const d={title:"TZale7=RAM",text:"Human × AI hip hop out of Chicago. New: YeGPT",url:location.href};
+  try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast("LINK COPIED");}}catch(e){}}
+document.getElementById("share").onclick=share;document.getElementById("share2").onclick=share;
+document.getElementById("copyBio").onclick=async()=>{const txt=[...document.querySelectorAll("#bio p")].map(p=>p.innerText).join("\n\n");
+  try{await navigator.clipboard.writeText(txt);toast("BIO COPIED");}catch(e){toast("COPY BLOCKED");}};
+
+// sticky bar after hero
+const bar=document.getElementById("bar");
+new IntersectionObserver(e=>bar.classList.toggle("show",!e[0].isIntersecting)).observe(document.querySelector(".cta"));
+
+// digital rain
+(()=>{const c=document.getElementById("rain"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const ch="01アイウエオカキクケコサシスセソ=RAMYEGPT<>/{}".split("");let w,h,cols,drops,fs=16;
+  function size(){const r=Math.min(devicePixelRatio||1,2);w=c.width=innerWidth*r;h=c.height=innerHeight*r;fs=16*r;cols=Math.ceil(w/fs);drops=Array.from({length:cols},()=>Math.random()*-h/fs);}
+  size();addEventListener("resize",size);let last=0;
+  (function draw(t){requestAnimationFrame(draw);if(t-last<55)return;last=t;
+    x.fillStyle="rgba(0,0,0,.08)";x.fillRect(0,0,w,h);x.font=fs+"px Cache, monospace";
+    for(let i=0;i<cols;i++){const y=drops[i]*fs;x.fillStyle=Math.random()<.04?"#bfffd0":"#00FF41";x.fillText(ch[(Math.random()*ch.length)|0],i*fs,y);
+      if(y>h&&Math.random()>.975)drops[i]=0;drops[i]++;}})(0);
+})();
+</script>
+</body>
+</html>
